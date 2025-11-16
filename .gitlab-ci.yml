@@ -1,0 +1,27 @@
+stages:
+  - build
+  - test
+
+variables:
+  NODE_ENV: test
+
+image: node:18
+
+before_script:
+  - echo "Installing dependencies..."
+  - npm install
+
+build:
+  stage: build
+  script:
+    - echo "Build step - for now, just ensuring install works"
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+
+test:
+  stage: test
+  script:
+    - echo "Running tests..."
+    - npm test
